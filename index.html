@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>우리 반 자기소개 카드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* 수업 허브와 같은 스위스 스타일: 흰 바탕 · 검정 잉크 · 빨강 포인트 하나 · 얇은 격자선 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111111,#f2f2f0);--muted:light-dark(#5f5f66,#a3a3ab);--line:light-dark(#e4e4e2,#2a2a2f);--soft:light-dark(#f4f4f2,#18181c);--red:light-dark(#e3262b,#ff5a5e);--num:"Space Grotesk",Pretendard,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header.wrap{padding-top:40px;padding-bottom:32px}
+header small{display:block;margin-bottom:10px;font-size:15px;color:var(--muted)}
+h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.1;letter-spacing:-.035em;font-weight:800}
+header p{margin:14px 0 0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.8}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:14px 0 20px;border-top:2px solid var(--ink)}
+.bar b{font:700 28px/1.2 var(--num);letter-spacing:-.02em}
+.bar span{font-size:15px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px 20px;margin:0;padding:0 0 64px;list-style:none}
+@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+.cards li{position:relative}
+.view{position:relative;aspect-ratio:390/560;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}
+.view iframe{position:absolute;top:0;left:0;width:390px;height:560px;border:0;transform-origin:0 0;transform:scale(var(--s,.6));pointer-events:none}
+.cards li:hover .view{border-color:var(--ink)}
+.name{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.name i{font:700 15px/1 var(--num);color:var(--red)}
+.name a{font-weight:700;color:inherit;text-decoration:none}
+.name a::after{content:"";position:absolute;inset:0}
+.cards li:hover a{text-decoration:underline;text-underline-offset:4px}
+.msg{margin:0 0 64px;padding:32px 24px;border-radius:12px;background:var(--soft)}
+.msg code{font-family:var(--num);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <small>12.30 · GitHub 협업 실습</small>
+  <h1>우리 반<br>자기소개 카드</h1>
+  <p>풀 리퀘스트가 합쳐지면<br>그 카드가 이 페이지에 나타납니다.<br>바로 보이지 않으면 잠시 뒤 새로고침하세요.</p>
+  <div class="links">
+    <a class="btn on" href="https://github.com/chaeavivi/courseb-team-cards" target="_blank" rel="noopener">실습 저장소 열기 ↗</a>
+    <a class="btn" href="https://chaeavivi.github.io/courseb-hub/#d30" target="_blank" rel="noopener">수업 허브 열기 ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar"><b id="count">불러오는 중</b><span id="when"></span></div>
+  <p class="msg" id="empty" hidden>아직 합쳐진 카드가 없습니다.<br><code>cards/내이름.html</code> 파일을 만들고<br>풀 리퀘스트를 올려 주세요.</p>
+  <p class="msg" id="fail" hidden>카드 목록을 불러오지 못했습니다.<br>인터넷 연결을 확인하고 새로고침하세요.</p>
+  <ul class="cards" id="cards"></ul>
+</main>
+<script>
+/* cards.json은 배포할 때 .github/workflows/pages.yml이 cards 폴더를 읽어 자동으로 만듭니다. */
+const $=s=>document.querySelector(s);
+const fit=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--s',e.contentRect.width/390)));
+function card(file,i,ver){
+  const name=file.replace(/\.html$/i,'').normalize('NFC');
+  const url='cards/'+encodeURIComponent(file)+'?v='+encodeURIComponent(ver);
+  const li=document.createElement('li'),view=document.createElement('div'),frame=document.createElement('iframe');
+  view.className='view';view.inert=true;
+  frame.loading='lazy';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('scrolling','no');frame.title=name+' 카드 미리보기';frame.src=url;
+  view.append(frame);fit.observe(view);
+  const cap=document.createElement('div'),no=document.createElement('i'),a=document.createElement('a');
+  cap.className='name';no.textContent=String(i+1).padStart(2,'0');
+  a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name;a.setAttribute('aria-label',name+' 카드 열기');
+  cap.append(no,a);li.append(view,cap);
+  return li;
+}
+fetch('cards.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  $('#count').textContent='카드 '+d.cards.length+'장';
+  $('#when').textContent=new Date(d.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' 기준';
+  $('#empty').hidden=d.cards.length>0;
+  $('#cards').append(...d.cards.map((f,i)=>card(f,i,d.updated)));
+}).catch(()=>{$('#count').textContent='카드';$('#fail').hidden=false});
+</script>
+</body>
+</html>
