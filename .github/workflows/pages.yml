@@ -1,0 +1,49 @@
+# main에 카드가 합쳐질 때마다 반 전체 페이지를 새로 배포합니다.
+name: 반 페이지 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 카드가 연달아 합쳐지면 진행 중인 배포를 마친 뒤 가장 최근 것만 이어서 배포합니다.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@v4
+      - name: 카드 목록 만들기
+        run: |
+          mkdir -p _site/cards
+          cp index.html _site/
+          if [ -d cards ]; then cp -r cards/. _site/cards/; fi
+          node -e '
+            const fs = require("fs");
+            const cards = fs.readdirSync("_site/cards")
+              .filter(f => /\.html$/i.test(f))
+              .sort((a, b) => a.localeCompare(b, "ko"));
+            fs.writeFileSync("_site/cards.json", JSON.stringify({ updated: new Date().toISOString(), cards }));
+            console.log("카드 " + cards.length + "장", cards);
+          '
+      - name: Pages 설정 확인
+        uses: actions/configure-pages@v5
+      - name: 페이지 파일 올리기
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: 배포
+        id: deployment
+        uses: actions/deploy-pages@v5
