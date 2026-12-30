@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이은지 자기소개 카드</title>
+<style>
+  :root {
+    --ink: #17233f;
+    --sub: #56607a;
+    --line: #d5dbe7;
+    --point: #cf2a50;
+    --bg: #dbe5f1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .top { background: var(--point); color: #fff; padding: 26px 24px 24px; }
+  .name { font-size: 17px; font-weight: 700; }
+  h1 { margin-top: 10px; font-size: 26px; line-height: 1.35; letter-spacing: -0.02em; }
+  .body { padding: 22px 24px 24px; }
+  dt { font-size: 13px; color: var(--sub); }
+  dd { font-size: 16px; margin-bottom: 14px; }
+  dd.job { font-size: 20px; font-weight: 700; }
+  h2 { font-size: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .links { list-style: none; margin-top: 10px; display: grid; gap: 8px; }
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: 12px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .links a::after { content: "보기"; font-size: 14px; color: var(--point); }
+  .links a:hover, .links a:active { background: #f1f5fa; }
+  .links a:focus-visible { outline: 3px solid var(--point); outline-offset: 2px; }
+  /* 주소를 아직 안 넣은 링크(#)는 '준비 중'으로 보이고 눌리지 않습니다 */
+  .links a[href="#"] { border-color: var(--line); color: var(--sub); pointer-events: none; }
+  .links a[href="#"]::after { content: "준비 중"; color: var(--sub); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <header class="top">
+      <p class="name">이은지</p>
+      <!-- 한 줄 소개 -->
+      <h1>시대가 변해도 계속 필요한 일, 마케팅을 합니다</h1>
+    </header>
+
+    <div class="body">
+      <dl>
+        <dt>되고 싶은 직무</dt>
+        <dd class="job">콘텐츠/퍼포먼스 마케터</dd>
+        <dt>관심 분야</dt>
+        <dd>뷰티, 여행, 요리</dd>
+        <dt>이 과정에서 해 본 것</dt>
+        <dd>가상 서비스 기획, 설문 49명, 인스타 캐러셀 기획, 바이럴 마케팅 기획, 프로모션 기획</dd>
+      </dl>
+
+      <h2>3일 동안 만든 것</h2>
+      <!-- 아래 href="#" 의 # 을 지우고 실제 주소(https://...)를 넣으세요 -->
+      <ul class="links">
+        <li><a href="#" target="_blank" rel="noopener">링크드인 포스트</a></li>
+        <li><a href="#" target="_blank" rel="noopener">블로그 글</a></li>
+        <li><a href="#" target="_blank" rel="noopener">바이럴 테스트</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
