@@ -18,74 +18,102 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 14px;
     background: var(--bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-    line-height: 1.55;
+    line-height: 1.45;
     word-break: keep-all;
-    overflow-wrap: break-word;
   }
-  .card {
-    width: 100%;
-    max-width: 400px;
-    background: #fff;
-    border-radius: 20px;
-    overflow: hidden;
+  .card { width: 100%; max-width: 400px; background: #fff; border-radius: 20px; overflow: hidden; }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    background: var(--point);
+    color: #fff;
+    padding: 24px 10px 0 22px;
   }
-  .top { background: var(--point); color: #fff; padding: 26px 24px 24px; }
+  .hello { flex: 1; padding-bottom: 22px; }
   .name { font-size: 17px; font-weight: 700; }
-  h1 { margin-top: 10px; font-size: 26px; line-height: 1.35; letter-spacing: -0.02em; }
-  .body { padding: 22px 24px 24px; }
-  dt { font-size: 13px; color: var(--sub); }
-  dd { font-size: 16px; margin-bottom: 14px; }
-  dd.job { font-size: 20px; font-weight: 700; }
-  h2 { font-size: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .links { list-style: none; margin-top: 10px; display: grid; gap: 8px; }
+  h1 { margin-top: 10px; font-size: 23px; line-height: 1.38; letter-spacing: -0.03em; white-space: nowrap; }
+  .avatar { flex: 0 0 auto; width: 44%; max-width: 160px; align-self: flex-end; display: block; }
+
+  .body { padding: 18px 20px 20px; }
+  .job { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+
+  ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .likes { margin-top: 14px; text-align: center; font-size: 15px; font-weight: 700; }
+  .likes svg { display: block; width: 64px; height: 64px; margin: 0 auto 5px; }
+
+  h2 { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+  .links { margin-top: 9px; grid-template-columns: repeat(2, 1fr); }
   .links a {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
-    min-height: 50px;
-    padding: 10px 16px;
-    border: 1.5px solid var(--ink);
+    height: 76px;
+    padding: 11px 12px;
     border-radius: 12px;
-    color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+    font-size: 15px;
     font-weight: 700;
+    line-height: 1.3;
     text-decoration: none;
   }
-  .links a::after { content: "보기"; font-size: 14px; color: var(--point); }
-  .links a:hover, .links a:active { background: #f1f5fa; }
+  .links a::after { content: "보기"; font-size: 13px; }
+  .links a:hover { background: #26365c; }
   .links a:focus-visible { outline: 3px solid var(--point); outline-offset: 2px; }
-  /* 주소를 아직 안 넣은 링크(#)는 '준비 중'으로 보이고 눌리지 않습니다 */
-  .links a[href="#"] { border-color: var(--line); color: var(--sub); pointer-events: none; }
-  .links a[href="#"]::after { content: "준비 중"; color: var(--sub); }
 </style>
 </head>
 <body>
   <main class="card">
     <header class="top">
-      <p class="name">이은지</p>
-      <!-- 한 줄 소개 -->
-      <h1>시대가 변해도 계속 필요한 일, 마케팅을 합니다</h1>
+      <div class="hello">
+        <p class="name">이은지</p>
+        <h1>시대가 변해도<br>계속 필요한 일,<br>마케팅을 합니다</h1>
+      </div>
+      <!-- 아바타: 머리색은 #3a2521, 옷 색은 #dbe5f1 을 바꾸면 됩니다 -->
+      <svg class="avatar" viewBox="0 0 160 176" role="img" aria-label="휴대폰을 들고 웃는 이은지 아바타">
+        <path d="M34 74C34 34 54 14 82 14s48 20 48 60c0 26 6 44 10 62H26c4-18 8-36 8-62Z" fill="#3a2521"/>
+        <path d="M20 176c0-30 18-44 44-46h36c26 2 44 16 44 46Z" fill="#dbe5f1"/>
+        <path d="M68 104h28v26c0 10-28 10-28 0Z" fill="#eeb795"/>
+        <path d="M48 70c0-26 14-38 34-38s34 12 34 38c0 28-16 46-34 46S48 98 48 70Z" fill="#fad0b3"/>
+        <path d="M46 78c-2-34 14-50 38-50 22 0 36 16 34 50-6-8-9-17-10-26-14 6-36 6-48-1-3 11-8 20-14 27Z" fill="#3a2521"/>
+        <circle cx="69" cy="77" r="3.6" fill="#17233f"/><circle cx="96" cy="77" r="3.6" fill="#17233f"/>
+        <ellipse cx="61" cy="88" rx="6" ry="3.6" fill="#f3a090"/><ellipse cx="104" cy="88" rx="6" ry="3.6" fill="#f3a090"/>
+        <path d="M74 91c4 7 13 7 17 0" fill="none" stroke="#17233f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M16 176c-2-14 0-24 6-34l18 8c-4 8-4 16-2 26Z" fill="#b9cbe2"/>
+        <rect x="11" y="92" width="32" height="52" rx="6" fill="#17233f"/>
+        <rect x="15" y="97" width="24" height="42" rx="3" fill="#fff"/>
+        <path d="M27 126c-13-8-9-18-4-17 2 0 4 2 4 4 0-2 2-4 4-4 5-1 9 9-4 17Z" fill="#cf2a50"/>
+        <path d="M18 146c-3-8 1-13 8-13h12c6 0 8 5 6 9l-4 9Z" fill="#fad0b3"/>
+      </svg>
     </header>
 
     <div class="body">
-      <dl>
-        <dt>되고 싶은 직무</dt>
-        <dd class="job">콘텐츠/퍼포먼스 마케터</dd>
-        <dt>관심 분야</dt>
-        <dd>뷰티, 여행, 요리</dd>
-        <dt>이 과정에서 해 본 것</dt>
-        <dd>가상 서비스 기획, 설문 49명, 인스타 캐러셀 기획, 바이럴 마케팅 기획, 프로모션 기획</dd>
-      </dl>
+      <p class="job">콘텐츠/퍼포먼스 마케터</p>
+
+      <ul class="likes" aria-label="관심 분야">
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fbe3e8"/><path d="M26 32V19l12-6v19Z" fill="#cf2a50"/><rect x="24" y="30" width="16" height="7" fill="#f2c14e"/><rect x="21" y="36" width="22" height="16" rx="2" fill="#17233f"/></svg>
+          뷰티
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#dbe5f1"/><path d="M26 22v-8h12v8" fill="none" stroke="#17233f" stroke-width="3.5"/><rect x="17" y="21" width="30" height="28" rx="5" fill="#3f74b5"/><path d="M25 21v28M39 21v28" stroke="#17233f" stroke-width="3"/><circle cx="24" cy="51" r="3" fill="#17233f"/><circle cx="40" cy="51" r="3" fill="#17233f"/></svg>
+          여행
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fdf0cd"/><path d="M40 40 53 53" stroke="#17233f" stroke-width="6" stroke-linecap="round"/><circle cx="28" cy="29" r="17" fill="#17233f"/><path d="M17 29c0-7 6-12 12-11 7 0 11 5 10 11 0 7-5 10-11 10s-11-4-11-10Z" fill="#fff"/><circle cx="28" cy="28" r="5" fill="#f2b632"/></svg>
+          요리
+        </li>
+      </ul>
 
       <h2>3일 동안 만든 것</h2>
-      <!-- 아래 href="#" 의 # 을 지우고 실제 주소(https://...)를 넣으세요 -->
       <ul class="links">
-        <li><a href="#" target="_blank" rel="noopener">링크드인 포스트</a></li>
-        <li><a href="#" target="_blank" rel="noopener">블로그 글</a></li>
-        <li><a href="#" target="_blank" rel="noopener">바이럴 테스트</a></li>
+        <li><a href="https://blog.naver.com/ashelysblog/224535382657" target="_blank" rel="noopener">블로그 글</a></li>
+        <li><a href="https://youthmoatest.vercel.app/" target="_blank" rel="noopener">바이럴 테스트</a></li>
       </ul>
     </div>
   </main>
