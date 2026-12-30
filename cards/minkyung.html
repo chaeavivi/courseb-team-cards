@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>정민경 | 자기소개 카드</title>
+<style>
+/* 수업 허브와 같은 스위스 스타일: 흰 바탕 · 검정 잉크 · 빨강 포인트 하나 · 얇은 격자선 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111111,#f2f2f0);--muted:light-dark(#5f5f66,#a3a3ab);--line:light-dark(#e4e4e2,#2a2a2f);--red:light-dark(#e3262b,#ff5a5e);--num:"Space Grotesk",Pretendard,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+main{max-width:420px;margin:0 auto;padding:28px 20px 36px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+small{display:block;font-size:15px;color:var(--muted)}
+h1{margin-top:6px;font-size:60px;line-height:1.05;letter-spacing:-.045em;font-weight:800}
+.intro{margin-top:14px;font-size:18px;line-height:1.55}
+.made{margin-top:24px;padding:18px 18px 6px;border-radius:16px;background:#111;color:#f2f2f0;border:1px solid light-dark(#111,#2a2a2f)}
+h2{font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.made ul{margin-top:12px;padding:0;list-style:none}
+.made li{border-top:1px solid #3a3a3f}
+.made li>*{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:10px 0;color:inherit;text-decoration:none}
+.made b{font:700 20px/1 var(--num);letter-spacing:-.02em}
+.made strong,.made em{display:block;line-height:1.4;font-style:normal}
+.made em{font-size:14px;color:#b4b4bb}
+.made i{font:700 20px/1 var(--num);color:#ff6b6f}
+.made a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.sec{margin-top:28px;padding-top:12px;border-top:2px solid var(--ink)}
+.sec p{margin-top:6px;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+  <small>[과정B] 5주차 · 강사</small>
+  <h1>정민경</h1>
+  <p class="intro">3일 동안 온·오프라인 고객 접점 마케팅 수업을 함께했습니다.</p>
+
+  <section class="made">
+    <h2>3일 동안 만든 것</h2>
+    <ul>
+      <!-- 주소가 생기면 div를 a href="주소"로 바꾸고 '준비 중'을 지웁니다 -->
+      <li><div><b>12.28</b><span><strong>링크드인 포스트</strong><em>준비 중</em></span></div></li>
+      <li><div><b>12.29</b><span><strong>블로그 글</strong><em>준비 중</em></span></div></li>
+      <li><a href="https://chaeavivi.github.io/courseb-hub/psych-test.html" target="_blank" rel="noopener"><b>12.30</b><span><strong>바이럴 테스트</strong><em>내 서비스에 맞는 마케팅 심리 찾기</em></span><i aria-hidden="true">↗</i></a></li>
+    </ul>
+  </section>
+
+  <!-- 내용이 정해지면 주석을 풉니다
+  <section class="sec"><h2>되고 싶은 직무</h2><p></p></section>
+  <section class="sec"><h2>관심 분야</h2><p></p></section>
+  <section class="sec"><h2>마케팅을 하고 싶어진 계기</h2><p></p></section>
+  -->
+  <section class="sec">
+    <h2>이 과정에서 해 본 것</h2>
+    <p>수업 허브와 마케팅 심리 테스트, 반 전체 카드 페이지를 만들어 공개했습니다.</p>
+  </section>
+</main>
+</body>
+</html>
