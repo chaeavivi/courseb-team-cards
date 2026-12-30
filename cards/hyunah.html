@@ -3,29 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hyunah 자기소개 카드</title>
+<title>정쒜이야님의 미니홈피</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
+:root{--r:#c8102e;--l:#c6f36d;--k:#17110f}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;padding:32px 28px;display:flex;flex-direction:column;background:#C6F36D;color:#17240F;font:500 17px/1.55 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
-svg{width:190px;margin:0 auto;display:block}
-h1{margin-top:14px;font-size:50px;line-height:1.1;letter-spacing:-.03em}
-.what{margin-top:10px;font-size:21px;font-weight:700;line-height:1.4}
-.more{margin-top:12px}
-a{margin-top:auto;padding:15px;border-radius:16px;background:#17240F;color:#C6F36D;font-weight:700;text-align:center;text-decoration:none}
+body{min-height:100vh;padding:9px 8px;background:var(--r) linear-gradient(#0002 1px,#0000 1px) 0 0/8px 8px;color:var(--k);font:12px/1.6 Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+.home{position:relative;max-width:400px;margin:0 auto;padding-right:44px}
+.book{padding:8px;border:2px solid var(--k);border-radius:12px;background:var(--l)}
+.in{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 12px;padding:7px;border:1px dashed var(--k);border-radius:8px}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+h1{font:15px/1.5 Galmuri14,"Apple SD Gothic Neo",sans-serif}
+.top b{color:var(--r)}
+.box{position:relative;padding:8px;border:1px solid var(--k);border-radius:8px;background:#fff}
+.pf img{display:block;width:100%;border:1px solid var(--k);image-rendering:pixelated}
+.today{margin:6px 0;padding:1px 0;border:1px solid var(--k);border-radius:4px;background:var(--l);text-align:center}
+.zh{font:900 25px/1.3 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 가운데 스프링 */
+.news{padding-left:14px}
+.news::before,.news::after{content:"";position:absolute;left:-20px;width:26px;height:16px;border:solid var(--k);border-width:3px 0;border-radius:8px;background:#fff}
+.news::before{top:26px}.news::after{bottom:26px}
+h2{font:700 12px/1.6 Galmuri11,sans-serif;color:var(--r)}
+dl{margin-top:4px}
+dt{margin-top:6px;font-weight:700}
+dt i{margin-left:4px;padding:0 3px;background:var(--r);color:#fff;font-style:normal}
+dd{margin:0}
+.room{grid-column:1/-1;padding:6px}
+.pic{position:relative;border:1px solid var(--k)}
+.pic img{display:block;width:100%;aspect-ratio:174/96;object-fit:cover;object-position:bottom;image-rendering:pixelated}
+.pic h2{position:absolute;left:-1px;top:-1px;padding:0 6px;border:1px solid var(--k);background:#fff}
+.pic p{position:absolute;left:3%;bottom:34%;padding:1px 6px;border:2px solid var(--k);border-radius:8px;background:#fff}
+.go{grid-column:1/-1;display:grid;gap:7px;padding-bottom:3px}
+.go a{display:flex;justify-content:space-between;align-items:center;min-height:38px;padding:2px 9px;line-height:1.25;flex-wrap:wrap;gap:0 6px;border:2px solid var(--k);border-radius:8px;background:#fff;font-weight:700;text-decoration:none;box-shadow:0 3px 0 var(--k)}
+.go a:active{transform:translateY(3px);box-shadow:none}
+.go u{font-weight:400;text-underline-offset:2px}
+.go .on{background:var(--r);color:#fff}
+.tabs{position:absolute;right:0;top:44px;width:46px;display:grid;gap:4px}
+.tabs a{display:grid;place-items:center;min-height:46px;border:2px solid var(--k);border-left:0;border-radius:0 8px 8px 0;background:var(--k);color:var(--l);text-decoration:none;text-align:center;line-height:1.3}
+.tabs .on{background:#fff;color:var(--k)}
+@media(max-width:359px){.in{grid-template-columns:96px minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<svg viewBox="0 0 240 230" aria-hidden="true" stroke="#17240F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M88 170q-12 52 6 56h52q18-4 6-56z" fill="#76C442"/>
-<path d="M88 184q-22 4-26 20M152 184q30-4 38-26M88 52Q80 30 70 24M152 52q8-22 18-28" fill="none"/>
-<circle cx="68" cy="22" r="9" fill="#FF8FA3"/><circle cx="172" cy="22" r="9" fill="#FF8FA3"/>
-<path d="M120 44c54 0 88 26 88 62 0 42-46 72-88 72s-88-30-88-72c0-36 34-62 88-62z" fill="#76C442"/>
-<g stroke="none"><ellipse cx="56" cy="138" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="184" cy="138" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="83" cy="112" rx="17" ry="22" fill="#17240F"/><ellipse cx="157" cy="112" rx="17" ry="22" fill="#17240F"/><circle cx="89" cy="103" r="6" fill="#fff"/><circle cx="163" cy="103" r="6" fill="#fff"/></g>
-<path d="M107 139q13 13 26 0" fill="none"/>
-</svg>
-<h1>hyunah</h1>
-<p class="what">중국어 단어 외우기를<br>게임으로 만들고 있어요</p>
-<p class="more">HSK 3급 단어 382개를 정복하는<br>‘흐크스정복기’를 만들었어요.</p>
-<a href="https://dazzling-churros-e77379.netlify.app" target="_blank" rel="noopener">흐크스정복기 구경하기</a>
+<div class="home">
+<div class="book"><div class="in">
+<header class="top"><h1>정쒜이야님의 미니홈피</h1><span>TODAY <b>3급</b> | TOTAL <b>382단어</b></span></header>
+<section class="box pf">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAMAAAANIilAAAAAYFBMVEXU9pHi+bIQBgXZNTrG823/yTz///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABazkZRAAAAIHRSTlP/////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABInhGUAAAHKSURBVHja7ZbrjsQgCIXb4+X9H3kVERGxM+Mm+2MzJJO2k34CR6BeF9lNdnb/hd+//0r1l/C/yRzFTmEghEIfwqEYDmu7ea6Rn0hVyRr9b3Qm+gSGts9ggESrugXK/30Ygw3tDjr/9FTb5X3xK+vU2PmdlPb+0d3VayrWVhiZp33w4ETJbSLjbe+ZE5ySAwNDJQXzahI1sxbuqdK1sUO9DicX7qwWTD8yUBZwahthyDVYWQLsJtX3Kf65nyavUVurNX6fErLw2KWZZFwmRUPNGBB24epf1Gv1wSnPvdvyRy4/cC4yZ3QnDbcmYxDZLvRsa1uxHYcKusUdGbblqVnkLICCeV0Pho4ZGzi2sJbGQJcZlpaoZTEPnj3NcBwywmnJRSEdN104K3duO/S821zvpp/Qx+1UU7a6ueW2sFvSPWUeibY8W8PQhi1kjDlTccpA3cG3LcsCZvY+mnXWuUwbgUeuhEbmZEbonEllmlXtW6E6MBKpPh58N7cTswXObJFLKgxEs9MGF/iWmPXYWmE4xxBm5+HnwLg28K2jhE6zw+5Z5Vrg4MHLKelWJWYEMjCAx+/zEwy8+LjPSU+K4fXJAFvFPoLDAYxP4B8TRhSV8Oc7DwAAAABJRU5ErkJggg==" alt="HSK 책을 읽는 연두색 외계인">
+<p class="today">TODAY.. <b>열공</b></p>
+<p class="zh" lang="zh-CN">郑雪雅</p>
+</section>
+<section class="box news">
+<h2>마케팅 news</h2>
+<dl>
+<dt>고객 찾기<i>N</i></dt><dd>중국어 작심삼일 2030</dd>
+<dt>서비스 만들기<i>N</i></dt><dd>단어 게임 ‘흐크스정복기’</dd>
+<dt>알리기<i>N</i></dt><dd>바이럴 ‘기억력 테스트’</dd>
+</dl>
+</section>
+<section class="box room">
+<div class="pic"><h2>Mini Room</h2><img src="data:image/png;base64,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" alt="외계인이 책상에서 중국어를 공부하는 미니룸"><p>열공 중!</p></div>
+</section>
+<nav class="go" aria-label="만든 것">
+<a class="on" href="https://wondrous-cat-612b3e.netlify.app/" target="_blank" rel="noopener">흐크스정복기 <u>wondrous-cat-612b3e.netlify.app</u></a>
+<a href="https://hyunahjung.github.io/hks_test/" target="_blank" rel="noopener">기억력 테스트 <u>hyunahjung.github.io/hks_test</u></a>
+</nav>
+</div></div>
+<nav class="tabs" aria-label="메뉴">
+<a class="on" href="#" aria-current="page">홈</a>
+<a href="https://wondrous-cat-612b3e.netlify.app/" target="_blank" rel="noopener">단어<br>게임</a>
+<a href="https://hyunahjung.github.io/hks_test/" target="_blank" rel="noopener">기억력<br>테스트</a>
+<a href="https://chaeavivi.github.io/courseb-team-cards/" target="_blank" rel="noopener">일촌<br>타기</a>
+</nav>
+</div>
 </body>
 </html>
