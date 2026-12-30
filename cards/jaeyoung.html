@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정재영의 자기소개 카드</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: #f4f2f8;
+      color: #292432;
+      font: 1rem/1.7 system-ui, "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      padding: clamp(24px, 6vw, 40px);
+      border: 1px solid #e3deec;
+      border-radius: 24px;
+      background: #fff;
+    }
+
+    .role {
+      margin: 0 0 8px;
+      color: #623d9e;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.05em;
+    }
+
+    .intro {
+      margin: 12px 0 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .interests {
+      margin: 8px 0 0;
+      color: #5f576b;
+    }
+
+    section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #ece8f2;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    section p {
+      margin: 0;
+    }
+
+    section p + p {
+      margin-top: 8px;
+    }
+
+    .work-links {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .work-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f4eefb;
+      color: #53318c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .work-links a:hover {
+      text-decoration: underline;
+    }
+
+    .work-links a:focus-visible {
+      outline: 2px solid #623d9e;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <header>
+      <p class="role">되고 싶은 직무 · 퍼포먼스 마케터</p>
+      <h1 id="name">정재영</h1>
+      <p class="intro">사람의 마음을 관찰하고, 어떤 메시지가 행동을 이끄는지 실험하고 싶습니다.</p>
+      <p class="interests">관심 분야 · 제품 마케팅, 브랜드 마케팅</p>
+    </header>
+
+    <section aria-labelledby="motivation">
+      <h2 id="motivation">마케팅에 끌린 계기</h2>
+      <p>
+        세스 고딘의 『보랏빛 소가 온다』를 읽고 마케팅을 해보고 싶어졌습니다.
+        영화 『울프 오브 월스트리트』의 “이 펜을 팔아봐” 장면을 보며,
+        상대가 왜 그 물건을 필요로 하는지 생각하는 일에 매료됐습니다.
+      </p>
+    </section>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">이 과정에서 해 본 것</h2>
+      <p>
+        4년간 사람의 생각과 감정을 주제로 인스타그램에 글 500건을 발행했습니다.
+        현재 400건을 공개하고 있으며, 계정 공식 인증 마크를 받았습니다.
+        한 주제를 오래 이어가려면 매번 어떤 이야기를 꺼낼지 고민하고
+        한 편씩 공들여 써야 한다는 걸 배웠습니다.
+      </p>
+      <p>마케팅 프로젝트 3개를 수행했고, 발표에서 두 차례 1위를 했습니다.</p>
+    </section>
+
+    <section aria-labelledby="work">
+      <h2 id="work">3일 동안 만든 것</h2>
+      <ul class="work-links">
+        <li>
+          <a href="https://www.linkedin.com/in/je-young-jeong-942161459">
+            링크드인 포스트 <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://m.blog.naver.com/aksmf3ro">
+            블로그 글 <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://aksmf3ro-stack.github.io/hey-what-syourtype/">
+            바이럴 테스트 <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
