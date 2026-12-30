@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박원경 자기소개 카드</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; padding: 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: #e6ece8; color: #1d2b25;
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .card { width: 100%; max-width: 400px; background: #fff; border-radius: 20px; overflow: hidden; }
+  header { padding: 32px 24px 28px; background: #174c3a; color: #fff; }
+  .name { font-size: 17px; }
+  h1 { margin-top: 8px; font-size: 25px; line-height: 1.4; }
+  .body { padding: 24px; }
+  dt, h2 { font-size: 14px; font-weight: 600; color: #52675d; }
+  dd { margin-bottom: 16px; font-size: 16px; }
+  dd.job { font-size: 20px; font-weight: 700; }
+  h2 { margin: 8px 0; }
+  a {
+    display: flex; justify-content: space-between; align-items: center;
+    min-height: 52px; padding: 12px 16px; margin-top: 8px;
+    border-radius: 12px; background: #ffd95a; color: #1d2b25;
+    font-weight: 700; text-decoration: none;
+  }
+  a:hover { background: #ffcc26; }
+  a:focus-visible { outline: 3px solid #174c3a; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <header>
+    <p class="name">박원경</p>
+    <h1>동물과 여행을 좋아하는 예비 콘텐츠 마케터입니다</h1>
+  </header>
+  <div class="body">
+    <dl>
+      <dt>되고 싶은 직무</dt>
+      <dd class="job">콘텐츠 마케터</dd>
+      <dt>관심 분야</dt>
+      <dd>동물, 여행</dd>
+      <dt>이 과정에서 해 본 것</dt>
+      <dd>링크드인 포스트와 블로그 글을 쓰고, 바이럴 테스트를 만들었습니다.</dd>
+    </dl>
+    <h2>3일 동안 만든 것</h2>
+    <!-- href="#"의 #을 https://로 시작하는 내 링크로 바꾸세요. -->
+    <a href="#">링크드인 포스트 <span aria-hidden="true">→</span></a>
+    <a href="#">블로그 글 <span aria-hidden="true">→</span></a>
+    <a href="#">바이럴 테스트 <span aria-hidden="true">→</span></a>
+  </div>
+</main>
+</body>
+</html>
