@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RYU | 자기소개 카드</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #eeece7;
+      font-family: "Malgun Gothic", sans-serif;
+      color: #242424;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      background: #fffdf8;
+      border: 1px solid #dedbd3;
+      border-radius: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 72px;
+      font-weight: normal;
+      letter-spacing: -4px;
+      color: #374a3d;
+    }
+
+    .intro {
+      margin: 12px 0 24px;
+      font-size: 16px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    section {
+      padding: 20px 0;
+      border-top: 1px solid #dedbd3;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #68766a;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      background: #e8ede6;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .links a {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px;
+      border: 1px solid #dedbd3;
+      border-radius: 6px;
+      color: #374a3d;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .links a:hover {
+      background: #e8ede6;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+    <h1>ryu.</h1>
+
+    <p class="intro">
+      브랜드의 가치를 발견하고<br>
+      사람에게 전달하는 마케터가 되고 싶습니다.
+    </p>
+
+    <section>
+      <h2>CAREER</h2>
+      <p>브랜딩 마케터</p>
+    </section>
+
+    <section>
+      <h2>INTERESTS</h2>
+      <div class="tags">
+        <span class="tag">패션</span>
+        <span class="tag">미술</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>WHY MARKETING</h2>
+      <p>
+        리테일 현장에서 고객을 만나며
+        브랜드가 사람에게 전달되는 과정을 경험했습니다.
+        이를 계기로 브랜드의 가치를 기획하고
+        전달하는 일에 관심을 갖게 되었습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>MY EXPERIENCE</h2>
+      <p>
+        콘텐츠 기획 및 제작, 서비스 배포,
+        바이럴 마케팅과 GA4를 활용한
+        데이터 분석을 경험했습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>MY WORKS</h2>
+
+      <div class="links">
+        <a href="https://www.linkedin.com/in/%EA%B1%B4%ED%98%B8-%EC%9C%A0-a9a048457/"
+           target="_blank" rel="noopener noreferrer">
+          LinkedIn <span>↗</span>
+        </a>
+
+        <a href="https://blog.naver.com/hoooo_ryu"
+           target="_blank" rel="noopener noreferrer">
+          Marketing Blog <span>↗</span>
+        </a>
+
+        <a href="https://agile-sitar-0q3jpbk.tmp.now/"
+           target="_blank" rel="noopener noreferrer">
+          Viral Test <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
